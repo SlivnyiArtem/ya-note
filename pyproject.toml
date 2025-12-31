@@ -1,0 +1,18 @@
+[tool.black]
+line-length = 79
+exclude = '''
+
+(
+  /(
+    | \.git
+    | \.venv
+    | tests
+  )/
+)
+'''
+
+[tool.isort]
+profile = "black"
+known_first_party = ["notes", "yanote"]
+src_paths = ["notes"]
+extend_skip_glob = ["tests/*"]
