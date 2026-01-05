@@ -29,7 +29,7 @@ class TestRoutes(TestCase):
 
         cls.author_client.force_login(cls.author_user)
         cls.reader_client.force_login(cls.reader_user)
-        cls.note = Note.objects.create(slug="slug_ex", author=cls.author_user)
+        cls.note = Note.objects.create(slug='slug_ex', author=cls.author_user)
 
     @parameterized.expand([
         ('homepage_available', 'notes:home', False),
@@ -79,17 +79,19 @@ class TestRoutes(TestCase):
             response = client.get(url)
             self.assertEqual(response.status_code, expected_status)
 
-    # TODO - исправить slug_ex
     @parameterized.expand([
         ("add_redirect", "notes:add"),
-        ("edit_redirect", "notes:edit", {"slug": "slug_ex"}),
-        ("delete_redirect", "notes:delete", {"slug": "slug_ex"}),
+        ("edit_redirect", "notes:edit"),
+        ("delete_redirect", "notes:delete"),
         ("list_redirect", "notes:list"),
         ("success_redirect", "notes:success"),
-        ("detail_redirect", "notes:detail", {"slug": "slug_ex"}),
+        ("detail_redirect", "notes:detail"),
     ])
     def test_redirect_anon_for_login_page(self, test_name,
-                                          url_name, kwargs=None):
+                                          url_name):
+        need_kwargs = (url_name in
+                       ['notes:edit', 'notes:delete', 'notes:detail'])
+        kwargs = {'slug': self.note.slug} if need_kwargs else None
         url = reverse(url_name, kwargs=kwargs)
         expected_url = f'{LOGIN_URL}?next={url}'
         response = self.client.get(url)

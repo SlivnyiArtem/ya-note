@@ -17,12 +17,12 @@ class TestContent(TestCase):
         cls.author_client = Client()
 
         cls.author_client.force_login(cls.author_user)
-        cls.note = Note.objects.create(slug="slug_ex", author=cls.author_user)
-        cls.other_note = Note.objects.create(slug="", author=cls.reader_user)
+        cls.note = Note.objects.create(slug='slug_ex', author=cls.author_user)
+        cls.other_note = Note.objects.create(slug='', author=cls.reader_user)
 
     def test_notes_content(self):
         client = self.author_client
-        url = reverse("notes:list")
+        url = reverse('notes:list')
         response = client.get(url)
         expected_queryset = Note.objects.filter(author=self.note.pk)
         self.assertIn(self.note, response.context['object_list'])
@@ -30,7 +30,7 @@ class TestContent(TestCase):
                                  response.context['object_list'])
 
     def test_user_see_only_his_notes(self):
-        url = reverse("notes:list")
+        url = reverse('notes:list')
         response = self.author_client.get(url)
         object_list = response.context['object_list']
         author_note_ids = list(object_list.values_list('id', flat=True))
